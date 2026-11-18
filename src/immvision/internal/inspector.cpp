@@ -24,6 +24,7 @@ namespace ImmVision
 
         Point2d InitialZoomCenter = Point2d();
         double InitialZoomRatio = 1.;
+        bool HasTexture = false;  // its cache entry and texture exist: made at the next Inspector_Show()
         bool WasSentToTextureCache = false;
     };
 
@@ -61,12 +62,19 @@ namespace ImmVision
 
         std::string label = legend + "##" + std::to_string(s_Inspector_ImagesAndParams.size());
         auto id = sInspectorImageTextureCache.GetID(label, sDontUseIdStack);
+        // Its texture is made at the next Inspector_Show(): the app may not run yet (no OpenGL context)
         s_Inspector_ImagesAndParams.push_back({id, label, image, params, zoomCenter, zoomRatio});
+    }
 
-        // bump cache
+    // The images added since the last frame get their cache entry and texture (the filmstrip reads them)
+    static void priv_Inspector_CreateTextures()
+    {
+        for (auto& i : s_Inspector_ImagesAndParams)
         {
-            auto& imageAndParams = s_Inspector_ImagesAndParams.back();
-            sInspectorImageTextureCache.UpdateCache(id, imageAndParams.Image, &imageAndParams.Params, true);
+            if (i.HasTexture)
+                continue;
+            sInspectorImageTextureCache.UpdateCache(i.id, i.Image, &i.Params, true);
+            i.HasTexture = true;
         }
     }
 
@@ -305,6 +313,7 @@ namespace ImmVision
     void Inspector_Show()
     {
         ImageWidgets::s_CollapsingHeader_CacheState_Sync = true;
+        priv_Inspector_CreateTextures();
 
         priv_DrawTopTitlePanel();
 
