@@ -8,6 +8,8 @@
 - **An image whose pan is off** (`PanWithMouse = false`) zooms with the wheel again, and a double click on it adds a watched pixel again. A press on it still goes to what is under it: in a node editor, a drag on it moves its node, a click selects the node.
 - **The layout no longer depends on the pan:** an image took a few pixels more height with pan off (its resize corner was an extra line); what follows an image no longer moves when its pan is turned on or off.
 - **RGB is the default color order:** calling `UseRgbColorOrder()` at startup is not required anymore. Images in BGR order (OpenCV) still need `UseBgrColorOrder()` (Python: `immvision.use_bgr_color_order()`).
+- **A zoomed-out image is smooth again:** with Dear ImGui 1.93 and its OpenGL backends (`DrawCallback_SetSamplerFromTex`), it is sampled with its mipmaps (trilinear filtering), and so are the inspector's thumbnails. Since Dear ImGui 1.92.8, the backend's sampler, which has no mipmaps, showed fine detail with moiré.
+- **`Inspector_AddImage()` before the app runs:** it may be called before any OpenGL context exists, e.g. at the start of a script; it crashed. The image's texture is made at the next `Inspector_Show()`.
 
 **Breaking changes:**
 - **ImmVision never links OpenCV anymore**, and does not look for it at configure time. The `cv::` conversions are now header-only, and opting in is a choice of the application: define `IMMVISION_HAS_OPENCV` and link OpenCV in your own target:
