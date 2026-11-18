@@ -182,32 +182,21 @@ namespace ImmVision
             }
 
             // Set texture filtering based on the selected interpolation mode.
-            // Since imgui 1.92.8 the backend samplers override these settings, and the
-            // sampler is selected at draw time via ImageWidgets::PushNearestTextureSampler
-            // (see fnShowImage in image.cpp). Fallback for imgui < 1.92.8, and for
-            // backends that do not provide the sampler draw callbacks.
+            // Since imgui 1.92.8 the backend samplers override these settings, and the sampler is selected at draw
+            // time (see fnShowImage in image.cpp). The texture's own filtering then serves only a zoomed-out image
+            // drawn with it (ImageWidgets::PushTextureOwnSampler): it is trilinear. The zoom-dependent filtering
+            // is the fallback for imgui < 1.92.8, and for backends that do not provide the sampler draw callbacks.
             bool imguiControlsSampler = false;
 #ifdef IMMVISION_SETSAMPLER_VIA_IMGUI
             imguiControlsSampler = (ImGui::GetPlatformIO().DrawCallback_SetSamplerNearest != nullptr);
 #endif
-            if (!imguiControlsSampler)
-            {
-                double zoom = params->ZoomPanMatrix(0, 0);
-                using TF = ImmVision_GlProvider::TextureFilter;
-                TF minF, magF;
-                if (ImageWidgets::ShallUseNearestSampler(*params))
-                {
-                    minF = TF::Nearest;
-                    magF = TF::Nearest;
-                }
-                else if (params->InterpolationMode == ImageInterpolationMode::Linear || zoom >= 1.0)
-                {
-                    minF = TF::Linear;
-                    magF = TF::Linear;
-                }
-                else { minF = TF::LinearMipmapLinear; magF = TF::Linear; }
-                ImmVision_GlProvider::SetTextureFiltering(cachedImage.mGlTexture->TextureId, minF, magF);
-            }
+            using TF = ImmVision_GlProvider::TextureFilter;
+            TF minF = TF::Linear, magF = TF::Linear;
+            if (imguiControlsSampler || ImageWidgets::ShallUseMipmaps(*params))
+                minF = TF::LinearMipmapLinear;
+            else if (ImageWidgets::ShallUseNearestSampler(*params))
+                minF = magF = TF::Nearest;
+            ImmVision_GlProvider::SetTextureFiltering(cachedImage.mGlTexture->TextureId, minF, magF);
 
             // Only propagate zoom when the user directly interacted (drag, wheel, buttons).
             if (cachedParams.UserInteractedWithZoom)

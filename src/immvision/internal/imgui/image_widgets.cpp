@@ -103,6 +103,34 @@ namespace ImmVision
 #endif
         }
 
+        bool ShallUseMipmaps(const ImageParams& params)
+        {
+            return params.InterpolationMode == ImageInterpolationMode::Adaptive && params.ZoomPanMatrix(0, 0) < 1.0;
+        }
+
+        bool PushTextureOwnSampler()
+        {
+#ifdef IMMVISION_SAMPLER_FROM_TEX
+            // The way back is ResetRenderState: after SetSamplerFromTex, a SetSamplerLinear would write its filter
+            // into the parameters of the textures drawn next (OpenGL3 backend)
+            const ImGuiPlatformIO& platformIo = ImGui::GetPlatformIO();
+            if (platformIo.DrawCallback_SetSamplerFromTex != nullptr
+                && platformIo.DrawCallback_ResetRenderState != nullptr)
+            {
+                ImGui::GetWindowDrawList()->AddCallback(platformIo.DrawCallback_SetSamplerFromTex);
+                return true;
+            }
+#endif
+            return false;
+        }
+
+        void PopTextureOwnSampler()
+        {
+#ifdef IMMVISION_SAMPLER_FROM_TEX
+            ImGui::GetWindowDrawList()->AddCallback(ImGui::GetPlatformIO().DrawCallback_ResetRenderState);
+#endif
+        }
+
         void ShowImageInfo(const ImageBuffer &image, double zoomFactor)
         {
             std::string info = MatrixInfoUtils::_MatInfo(image);

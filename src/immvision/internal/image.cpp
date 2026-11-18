@@ -684,14 +684,19 @@ Ensure that each PushColorOrderRgb()/PushColorOrderBgr() call is paired with a P
                 DrawListAnnotate::DrawSchoolPaperBackground(*params, widgetTopLeft);
 
             bool useNearestSampler = ImageWidgets::ShallUseNearestSampler(*params);
+            bool useTextureOwnSampler = false;
             if (useNearestSampler)
                 ImageWidgets::PushNearestTextureSampler();
+            else if (ImageWidgets::ShallUseMipmaps(*params))
+                useTextureOwnSampler = ImageWidgets::PushTextureOwnSampler();
             Point2d mouseLocation = ImageWidgets::DisplayTexture_TrackMouse_Uv(
                     glTexture, displaySize,
                     uv0, uv1, widgetOffset, widgetSize,
                     disableDragWindow);
             if (useNearestSampler)
                 ImageWidgets::PopNearestTextureSampler();
+            if (useTextureOwnSampler)
+                ImageWidgets::PopTextureOwnSampler();
 
             // Draw annotations (grid, pixel values, watched pixels) via DrawList
             DrawListAnnotate::DrawAnnotationsOverlay(*params, image, imageRgbaCache, widgetTopLeft);

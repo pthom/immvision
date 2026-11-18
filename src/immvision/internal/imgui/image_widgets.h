@@ -32,6 +32,15 @@ namespace ImmVision
         // Restore the default (linear) sampler
         void PopNearestTextureSampler();
 
+        // True if a zoomed-out image should be sampled with its mipmaps (trilinear filtering), against aliasing
+        bool ShallUseMipmaps(const ImageParams& params);
+        // Request the texture's own filtering (its glTexParameteri values, mipmaps included) for the next AddImage
+        // calls in the current draw list. Returns false when the backend cannot (imgui < 1.93, or a backend without
+        // DrawCallback_SetSamplerFromTex): its linear sampler then applies.
+        bool PushTextureOwnSampler();
+        // After PushTextureOwnSampler() returned true: back to the backend's default sampler
+        void PopTextureOwnSampler();
+
         // If true, the collapsing headers will be synced across instances
         extern bool s_CollapsingHeader_CacheState_Sync;
         bool CollapsingHeader_OptionalCacheState(const char *name, bool forceOpen = false);

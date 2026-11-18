@@ -138,7 +138,10 @@ namespace ImmVision
                 ImmVision_GlProvider::SetTextureFiltering(cacheImage.mGlTexture->TextureId, TF::LinearMipmapLinear, TF::Linear);
                 ImVec2 imgTl(thumbTl.x + (itemW - thumbW) * 0.5f, thumbTl.y);
                 ImVec2 imgBr(imgTl.x + thumbW, imgTl.y + thumbH);
+                bool useTextureOwnSampler = ImageWidgets::PushTextureOwnSampler();
                 ImGui::GetWindowDrawList()->AddImage(cacheImage.mGlTexture->TextureId, imgTl, imgBr);
+                if (useTextureOwnSampler)
+                    ImageWidgets::PopTextureOwnSampler();
                 ImGui::SetItemKeyOwner(ImGuiKey_MouseWheelY);
 
                 // Selected border

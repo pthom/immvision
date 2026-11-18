@@ -8,6 +8,10 @@
 #if IMGUI_VERSION_NUM >= 19280
 #define IMMVISION_SETSAMPLER_VIA_IMGUI
 #endif
+// since imgui 1.93: a backend may sample with the texture's own parameters (DrawCallback_SetSamplerFromTex)
+#if IMGUI_VERSION_NUM >= 19300
+#define IMMVISION_SAMPLER_FROM_TEX
+#endif
 
 namespace ImmVision
 {
