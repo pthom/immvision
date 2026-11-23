@@ -19,7 +19,7 @@
 #include "imgui_internal.h"
 #ifdef IMMVISION_WITH_HELLO_IMGUI
 #include "hello_imgui/hello_imgui.h"  // SetItemTakesTouchDrags
-#include "imgui_kit/imgui_kit.h"  // ImGuiTouch::SetItemTakesPinch
+#include "imgui_touch/imgui_touch.h"  // ImGuiTouch::SetItemTakesPinch
 #endif
 
 #include <map>
