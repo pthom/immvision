@@ -1,5 +1,10 @@
 # ImmVision Changelog
 
+## Unreleased
+
+**Fixes:**
+- In a light theme, the colormaps' names are readable: they take the color of the text, and the selected one is amber. They were pale gray, and the selected one yellow, on a white panel.
+
 ## v1.93.100 (2026-12-01)
 
 Ships with [Dear ImGui Bundle v1.93.100](https://github.com/pthom/imgui_bundle/releases/tag/v1.93.100). The release page: [v1.93.100](https://github.com/pthom/immvision/releases/tag/v1.93.100).

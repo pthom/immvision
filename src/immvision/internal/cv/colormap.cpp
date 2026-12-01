@@ -414,8 +414,12 @@ namespace ImmVision
                 std::string colormapName = kv.first;
                 bool wasSelected = (colormapName == inout_params->Colormap);
 
-                ImVec4 colorNormal(0.7f, 0.7f, 0.7f, 1.f);
-                ImVec4 colorSelected(1.f, 1.f, 0.2f, 1.f);
+                // The names take the color of the text, a little faded. The selected one is yellow in a dark theme,
+                // amber in a light one (yellow vanishes on white).
+                ImVec4 colorNormal = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+                colorNormal.w *= 0.75f;
+                bool isTextLight = 0.299f * colorNormal.x + 0.587f * colorNormal.y + 0.114f * colorNormal.z > 0.5f;
+                ImVec4 colorSelected = isTextLight ? ImVec4(1.f, 1.f, 0.2f, 1.f) : ImVec4(0.7f, 0.42f, 0.f, 1.f);
                 ImVec4 colorHovered = colorSelected;
                 colorHovered.w = 0.65f;
 
