@@ -4,7 +4,7 @@
 
 An image viewer and debugger for [Dear ImGui](https://github.com/ocornut/imgui), in C++ and Python.
 
-<!-- VIDEO: drag the .mp4 here in GitHub's web editor: it becomes a user-attachments URL that plays inline. -->
+https://github.com/user-attachments/assets/603d501e-7f39-476e-a262-f90dd68adacd
 
 ImmVision provides:
 
