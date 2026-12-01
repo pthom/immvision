@@ -15,7 +15,7 @@ ImmVision provides:
 
 ## The widget
 
-<!-- SCREENSHOT: the explorer's ImmVision demo, doc/widget.jpg -->
+![A photo, a view zoomed down to its pixel values, and its edges under a colormap](doc/widget.jpg)
 
 ### Features
 
@@ -137,7 +137,7 @@ See the [Python API](https://imgui-bundle.pages.dev/api/immvision/) and the [bun
 
 ImmDebug shows the images of any running program, during its run or after it ends (post-mortem). Your code sends an image in one line, and the viewer shows it with the widget's tools: zoom, pan, pixel values, colormaps.
 
-<!-- SCREENSHOT: the immdebug viewer, with its filmstrip, doc/immdebug.jpg -->
+![The ImmDebug viewer: the images sent by a program, and the options of a float image](doc/immdebug.jpg)
 
 - **Non-blocking:** a call writes a file and returns at once.
 - **Cross-language:** the C++ and Python clients send the same format, to either viewer.
